@@ -1,0 +1,13 @@
+<launch>
+  <arg name="record" default="true"/>
+  <node name="serial_node" pkg="rosserial_python" type="serial_node.py" output="screen">
+    <param name="port" value="/dev/ttyACM0"/>
+    <param name="baud" value="9600" />
+  </node>
+
+  <!-- Record bag -->
+  <!-- <group if="$(arg record)">
+    <node name="rosbag_record" pkg="mapping_kit" type="record_bag_flood_1.sh" output="screen" args="$(arg bags_directory)"  />
+  </group> -->
+
+</launch>

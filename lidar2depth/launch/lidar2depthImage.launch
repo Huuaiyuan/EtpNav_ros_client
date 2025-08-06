@@ -1,0 +1,7 @@
+<launch>
+  
+  <node name="lidar2depthImage" pkg="lidar2depth" type="lidar2depthImage" output="screen">
+  </node>
+
+
+</launch>

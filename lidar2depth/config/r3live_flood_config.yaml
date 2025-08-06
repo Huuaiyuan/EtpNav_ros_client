@@ -1,0 +1,51 @@
+Lidar_front_end:
+   lidar_type: 1   # 1 for Livox-avia, 3 for Ouster-OS1-64
+   N_SCANS: 6
+   using_raw_point: 1
+   point_step: 1
+
+r3live_common:
+   if_dump_log: 0                   # If recording ESIKF update log. [default = 0]
+   record_offline_map: 1            # If recording offline map. [default = 1]
+   pub_pt_minimum_views: 3          # Publish points which have been render up to "pub_pt_minimum_views" time. [default = 3]
+   minimum_pts_size: 0.01           # The minimum distance for every two points in Global map (unit in meter). [default = 0.01]
+   image_downsample_ratio: 1        # The downsample ratio of the input image. [default = 1]
+   estimate_i2c_extrinsic: 1        # If enable estimate the extrinsic between camera and IMU. [default = 1]
+   estimate_intrinsic: 0            # If enable estimate the online intrinsic calibration of the camera lens. [default = 1]
+   maximum_vio_tracked_pts: 600     # The maximum points for tracking. [default = 600]
+   append_global_map_point_step: 4  # The point step of append point to global map. [default = 4]
+
+r3live_vio:
+   image_width: 1440
+   image_height: 1080
+   camera_intrinsic:
+      [1206.96239982857, 0.886751108529521,  724.362997876020,
+       0.0, 1206.54151660622, 580.887508830284,
+       0.0,     0.0,      1.0]
+
+   camera_dist_coeffs: [-0.377201226806442, 0.231990407087292, 0.000935657538946656, -0.00316655449815601, -0.107682821463354] #k1, k2, p1, p2, k3
+
+   camera_ext_R:
+      [0.0270552, -0.355933,  0.93412,
+       -0.999574,  0.000616978  ,  0.029186,
+       -0.0109646 , -0.934511, -0.355765]
+   #   [-0.0069749,-0.999626,-0.0264462,
+   #     -0.0263309,0.0266212,-0.999299,
+   #     0.999629,-0.00627365,-0.0265068]
+   camera_ext_t: [-0.0662142, 0.0396077, 0.33365]
+   # -0.0069749,-0.999626,-0.0264462,0.0263047
+   # -0.0263309,0.0266212,-0.999299,0.0817731
+   # 0.999629,-0.00627365,-0.0265068,0.233212
+   # 0,0,0,1
+   # 0.0154911,-0.999458,-0.0290317,-0.00755669
+   # -0.0102694,0.0288746,-0.99953,0.0496192
+   # 0.999827,0.015782,-0.0098165,0.194372
+   # 0,0,0,1
+r3live_lio:
+   lio_update_point_step: 4   # Point step used for LIO update.
+   max_iteration: 2           # Maximum times of LIO esikf.
+   lidar_time_delay: 0        # The time-offset between LiDAR and IMU, provided by user.
+   filter_size_corner: 0.30
+   filter_size_surf: 0.30
+   filter_size_surf_z: 0.30
+   filter_size_map: 0.30
